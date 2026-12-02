@@ -788,7 +788,7 @@ function kBuild(v){var items=CART.map(function(l){var x=kP(l.id);return {id:x.id
 function oPost(o){
  if(!SBON)return Promise.reject(new Error('nodb'));
  return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:Object.assign(sbH(),{Prefer:'return=minimal'}),body:JSON.stringify({id:o.id,name:o.name,phone:o.phone,method:o.method,area:o.area||null,payment:o.pay,items:o.items,total:o.total})})
- .then(function(r){if(!r.ok&&r.status!==409)throw new Error('http'+r.status);return true});
+ .then(function(r){if(r.ok||r.status===409)return true;return (r.text?r.text():Promise.resolve('')).catch(function(){return ''}).then(function(t){var e=new Error('http'+r.status);e.status=r.status;e.detail=t;throw e})});
 }
 function oNotify(o){if(!NOTIFY_PHONE||!NOTIFY_KEY)return;try{fetch('https://api.callmebot.com/whatsapp.php?phone='+encodeURIComponent(NOTIFY_PHONE)+'&apikey='+encodeURIComponent(NOTIFY_KEY)+'&text='+encodeURIComponent(kWaText(o)),{mode:'no-cors'}).catch(function(){})}catch(e){}}
 function kDone(o){PEND=null;UNDO=null;CART=[];kSave();kBadge(false);try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}RCO=o;RFRESH=true;kView('receipt',o)}
@@ -825,7 +825,7 @@ cw.addEventListener('submit',function(e){
  var o=PEND.o;
  if(o.pay==='transfer'){window.open(kWaUrl(o),'_blank','noopener');kDone(o);oPost(o).catch(function(){});return}
  btn.disabled=true;btn.textContent='جارٍ إرسال الطلب…';
- oPost(o).then(function(){oNotify(o);kDone(o)}).catch(function(){btn.disabled=false;btn.textContent='تأكيد الطلب';er.innerHTML='تعذّر إرسال طلبك الآن، جرّب مرة ثانية، أو أرسله عبر واتساب: <a class="lk" target="_blank" rel="noopener" href="'+kWaUrl(o)+'">إرسال عبر واتساب</a>'});
+ oPost(o).then(function(){oNotify(o);kDone(o)}).catch(function(err){console.error('order failed',err&&err.status,err&&err.detail,err);btn.disabled=false;btn.textContent='تأكيد الطلب';er.innerHTML='تعذّر إرسال طلبك الآن'+(err&&err.status?' (رمز الخطأ '+err.status+')':'')+'، جرّب مرة ثانية، أو أرسله عبر واتساب: <a class="lk" target="_blank" rel="noopener" href="'+kWaUrl(o)+'">إرسال عبر واتساب</a>'});
 });
 
 /* --- product page: add to cart --- */
