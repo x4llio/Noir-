@@ -326,6 +326,21 @@ select.rvin{appearance:auto}
 #printrcpt{display:none}
 @media print{@page{margin:14mm}body>*{display:none!important}body>#printrcpt{display:block!important}html,body{background:#fff!important}#printrcpt .rc{border:0;border-radius:0;padding:0;margin:0}}
 @media (prefers-reduced-motion:reduce){.cartbtn.bump{animation:none}}
+/* brand rails: horizontal swipe row, arrows on desktop only */
+.rw{position:relative;margin-top:var(--s200)}
+.cards.rail{display:flex;gap:var(--s300);margin-top:0;padding:var(--s75) 2px var(--s100);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>.prod{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+.rail:focus-visible{outline-offset:4px;border-radius:16px}
+.brand-blk .rw .cards{margin-top:0}
+.rbtn{display:none;position:absolute;top:128px;z-index:2;place-items:center;width:var(--s600);height:var(--s600);padding:0;border:1px solid var(--silver);border-radius:9999px;background:rgba(6,5,7,.88);color:var(--silver);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:background 200ms var(--ease),color 200ms var(--ease),transform 300ms var(--ease)}
+.rbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rbtn:hover{background:var(--silver);color:var(--ink)}
+.rbtn:active{transform:scale(.94)}
+.rbtn.rl{left:calc(var(--s100)*-1)}.rbtn.rr{right:calc(var(--s100)*-1)}
+.rbtn[hidden]{display:none!important}
+@media (hover:hover) and (pointer:fine){.rw.ov .rbtn:not([hidden]){display:grid}}
+@media (prefers-reduced-motion:reduce){.rbtn{transition:none}}
 </style>
 </head>
 <body>
@@ -558,14 +573,35 @@ function view(x){
  if(x.a.length){var u=usage(x.a);h+='<div class="ns"><h3 class="heading-5">متى تستعمله؟</h3><div class="use">'+u.map(function(v,i){return '<button type="button" class="up u'+v+' t'+i+'"><span class="em" aria-hidden="true">'+UE[i]+'</span><span class="ut"><span class="caption-1">'+UL[i]+'</span><span class="caption-3">'+UT[v]+'</span></span></button>'}).join('')+'</div><p class="caption-1 meta">إرشاد عام محسوب من أكوردات العطر، وقد يختلف حسب بشرتك والطقس.</p></div>'}
  return h+rvHTML({key:String(x.id),u:'p',h:'heading-4',title:'آراء من جرّبوا هذا العطر',intro:'جرّبت '+esc(x.n)+'؟ اكتب رأيك وقيّمه.',ph:'كيف كانت التجربة؟ الثبات، الفوحان، المناسبة…'})+'</div>';
 }
+function railUpd(w){
+ var r=w.querySelector('.rail'),max=r.scrollWidth-r.clientWidth,sl=r.scrollLeft,rtl=getComputedStyle(r).direction==='rtl',ov=max>2;
+ var le=rtl?sl<=-max+1:sl<=1,re=rtl?sl>=-1:sl>=max-1;
+ w.classList.toggle('ov',ov);w.querySelector('.rl').hidden=!ov||le;w.querySelector('.rr').hidden=!ov||re
+}
+function railInit(blk){
+ var w=blk.querySelector('.rw'),r=w.querySelector('.rail'),tk=false;
+ function upd(){tk=false;railUpd(w)}
+ function sched(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+ r.addEventListener('scroll',sched,{passive:true});
+ window.addEventListener('resize',sched);
+ window.addEventListener('load',sched);
+ if(typeof ResizeObserver==='function')new ResizeObserver(sched).observe(r);
+ if(typeof MutationObserver==='function')new MutationObserver(function(){r.scrollLeft=0;sched()}).observe(r,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ w.addEventListener('click',function(e){
+  var b=e.target.closest('.rbtn');if(!b||!w.contains(b))return;
+  var step=Math.max(240,Math.round(r.clientWidth*.8))*(b.classList.contains('rl')?-1:1);
+  r.scrollBy({left:step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+ });
+ sched()
+}
 var BO=['Jean Paul Gaultier','Yves Saint Laurent','Dior','Chanel','Giorgio Armani','Hugo Boss','Burberry','Dolce & Gabbana','Valentino','Azzaro','Creed','Tom Ford','Parfums de Marly','Xerjoff','Nishane','Sospiro','Amouage',"Penhaligon's",'Louis Vuitton'];
 var g=document.getElementById('brands');
 BO.forEach(function(b){var L=P.filter(function(x){return x.b===b});if(!L.length)return;
- var d=document.createElement('div');d.className='brand-blk rv';d.innerHTML='<h3 class="heading-5">'+b+'</h3><div class="cards c3"></div>';var c=d.lastChild;
+ var d=document.createElement('div');d.className='brand-blk rv';d.innerHTML='<h3 class="heading-5">'+b+'</h3><div class="rw"><button type="button" class="rbtn rl" aria-label="تمرير لليسار" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="cards rail" role="region" tabindex="0" aria-label="عطور '+b+'"></div><button type="button" class="rbtn rr" aria-label="تمرير لليمين" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>';var c=d.querySelector('.rail');
  L.forEach(function(x){var el=document.createElement('article');el.className='card prod';el._x=x;
   el.innerHTML='<div class="ph"'+(x.bg?' style="background:'+x.bg+'"':'')+'><img alt="'+x.n+' من '+b+'" src="'+IMG[x.id]+'"></div><div class="bd"><p class="caption-1 meta">'+[x.g,x.nc?'نيش':''].filter(Boolean).join(' · ')+'&nbsp;</p><h4 class="title-1">'+x.n+'</h4><p class="body-4">'+(x.p[0]?'من '+x.p[0]+' د.ل تقريبًا':'حوالي '+x.p[1]+' د.ل')+'</p><a class="btn ghost sm button-sm" href="#p-'+x.id+'">المكونات والتفاصيل</a></div>';
   c.appendChild(el)});
- g.appendChild(d)});
+ g.appendChild(d);railInit(d)});
 document.querySelectorAll('.wa').forEach(function(a){
  a.href=link(a.dataset.msg||'أرغب في طلب عطر، ممكن أعرف المتوفر والأسعار؟');
  a.target='_blank';a.rel='noopener';
