@@ -262,6 +262,70 @@ textarea.rvin{padding:var(--s100) var(--s200);min-height:112px;resize:vertical}
 .card[data-rv] .sx{margin-bottom:var(--s100)}
 @media (max-width:820px){.rvgrid{grid-template-columns:1fr}.rvw{margin-top:var(--s700)}}
 @media (prefers-reduced-motion:reduce){.rvst button{transition:none}.rvst button:hover{transform:none}}
+/* cart + checkout */
+body.lock{overflow:hidden}
+.cartbtn{position:relative;display:grid;place-items:center;flex:none;width:var(--s500);height:var(--s500);padding:0;border:1px solid rgba(203,207,210,.5);border-radius:9999px;background:transparent;color:var(--silver);cursor:pointer;transition:background 200ms var(--ease)}
+.cartbtn:hover{background:rgba(203,207,210,.16)}
+.cartbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cb{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:9999px;background:var(--accent);color:var(--ink);font-size:12px;line-height:20px;font-weight:600;text-align:center}
+.cartbtn.bump{animation:bump 450ms var(--ease)}@keyframes bump{40%{transform:scale(1.18)}}
+@media (max-width:420px){nav{gap:var(--s100)}nav .brand{letter-spacing:.08em}}
+.qt{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:10px}
+.qt button{width:var(--s500);height:var(--s500);border:0;background:none;color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer;border-radius:10px}
+.qt button:hover{background:rgba(6,5,7,.08)}
+.qt button[aria-disabled=true]{opacity:.3;cursor:default}
+.qv{min-width:28px;text-align:center;font-weight:600}
+.pbuy{display:flex;align-items:center;gap:var(--s100)}
+.btn.added{background:var(--ink);color:var(--silver);border-color:var(--ink)}
+.addmsg{margin-top:var(--s100);padding:var(--s100);border-radius:12px;background:rgba(247,75,1,.14)}
+.lk{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media (max-width:520px){.prow{flex-wrap:wrap}.pbuy{width:100%}.pbuy .btn{flex:1}}
+#cartdlg{padding:0;width:min(640px,calc(100% - 24px));max-height:92vh}
+.cw{padding:var(--s300)}
+@media (max-width:520px){.cw{padding:var(--s200)}}
+.cx{display:grid;place-items:center;flex:none;width:var(--s500);height:var(--s500);border:1px solid var(--ink);border-radius:9999px;background:transparent;color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.cx:hover{background:var(--ink);color:var(--silver)}
+.cw .mh{margin-bottom:var(--s100)}
+.ce{margin-top:var(--s200)}
+.cacts{display:flex;flex-wrap:wrap;gap:var(--s100);margin-top:var(--s300)}
+.cacts .btn{flex:1 1 200px;min-width:0}
+.cls{list-style:none;margin:var(--s200) 0 0;padding:0}
+.cl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s100) var(--s200);padding:var(--s200) 0;border-top:1px solid rgba(6,5,7,.12)}
+.cl img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff}
+.cl .cq{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--s100)}
+.ctot{display:flex;justify-content:space-between;align-items:center;gap:var(--s200);padding:var(--s200) 0;border-top:2px solid var(--ink)}
+.cs{margin-top:var(--s200)}
+.fg{margin:var(--s200) 0 0;padding:0;border:0;min-width:0}
+.fg legend{padding:0}
+.fe{color:#B3320A;margin-top:var(--s75)}.fe:empty{display:none}
+.req{color:#B3320A}
+.rvin[aria-invalid=true]{border-color:#B3320A}
+.rd{display:flex;gap:var(--s100);margin-top:var(--s75)}
+.rdo{flex:1;display:flex;align-items:center;gap:var(--s75);min-height:var(--s600);padding:0 var(--s200);border:1px solid rgba(6,5,7,.35);border-radius:12px;background:#F7F8F8;cursor:pointer}
+.rdo:has(input:checked){border-color:var(--ink);background:rgba(247,75,1,.18)}
+.rdo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.rdo input{width:18px;height:18px;accent-color:var(--ink)}
+select.rvin{appearance:auto}
+.cks{width:100%;margin-top:var(--s300)}
+.cok{margin-top:var(--s200);padding:var(--s200);border-radius:12px;background:rgba(247,75,1,.14)}
+.rc{background:#fff;color:#060507;border:1px solid rgba(6,5,7,.18);border-radius:16px;padding:var(--s300);margin-top:var(--s200)}
+@media (max-width:520px){.rc{padding:var(--s200)}}
+.rch{display:flex;justify-content:space-between;gap:var(--s200);flex-wrap:wrap;padding-bottom:var(--s200);border-bottom:2px solid #060507}
+.rcb{font-weight:600;font-size:20px;letter-spacing:.14em}
+.rcs{font-size:13px;line-height:20px;opacity:.7}
+.rci{font-weight:600}
+.rcd{display:grid;grid-template-columns:auto 1fr;gap:4px var(--s200);margin:var(--s200) 0}
+.rcd dt{opacity:.65}.rcd dd{margin:0;overflow-wrap:anywhere}
+.rcw{overflow-x:auto}
+.rct{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.rct th{text-align:start;font-weight:600;padding:6px 4px;border-bottom:1px solid rgba(6,5,7,.4)}
+.rct td{padding:8px 4px;vertical-align:top;border-bottom:1px solid rgba(6,5,7,.12)}
+.rct .n{white-space:nowrap}
+.rctot{display:flex;justify-content:space-between;gap:var(--s200);padding-top:var(--s100);font-weight:600;font-size:18px}
+.rcnote{margin-top:var(--s100);font-size:13px;line-height:20px;opacity:.75}
+#printrcpt{display:none}
+@media print{@page{margin:14mm}body>*{display:none!important}body>#printrcpt{display:block!important}html,body{background:#fff!important}#printrcpt .rc{border:0;border-radius:0;padding:0;margin:0}}
+@media (prefers-reduced-motion:reduce){.cartbtn.bump{animation:none}}
 </style>
 </head>
 <body>
@@ -269,6 +333,7 @@ textarea.rvin{padding:var(--s100) var(--s200);min-height:112px;resize:vertical}
 <div class="bar" id="bar"></div>
 <nav class="dark" aria-label="الرئيسية">
   <span class="title-2 brand">NOIR</span>
+  <button type="button" class="cartbtn" id="cartbtn" aria-label="السلة، فارغة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cb" id="cartbadge" hidden>0</span></button>
   <a class="btn sm button-sm wa" href="https://wa.me/218921528894" data-msg="">اطلب عبر واتساب</a>
 </nav>
 <main id="main"><div id="home">
@@ -375,17 +440,20 @@ textarea.rvin{padding:var(--s100) var(--s200);min-height:112px;resize:vertical}
     <div id="privacy" class="legal" style="grid-column:1/-1">
       <h3 class="title-2">الخصوصية</h3>
       <ul class="body-3">
-        <li>هذه الصفحة لا تجمع بياناتك ولا تستخدم أدوات تتبع أو إعلانات.</li>
-        <li>عند الضغط على زر الطلب تُفتح محادثة واتساب مع رقمنا، وما تكتبه فيها (اسمك ورقمك وعنوان التوصيل) يصلنا عبر واتساب فقط.</li>
+        <li>لا نستخدم أدوات تتبع أو إعلانات.</li>
+        <li>عند إتمام طلب من السلة يُحفظ اسمك ورقم هاتفك وطريقة الاستلام والمنطقة (للتوصيل) وأصناف طلبك وطريقة الدفع في قاعدة بيانات المتجر (Supabase) ليصلنا طلبك. وعند اختيار الحوالة المصرفية يُفتح واتساب لإرسال الطلب أيضًا.</li>
+        <li>عند الضغط على أزرار واتساب تُفتح محادثة مع رقمنا، وما تكتبه فيها يصلنا عبر واتساب.</li>
+        <li>التعليقات والتقييمات التي تكتبها (الاسم والنص والنجوم) تُنشر في الصفحة ويراها الجميع.</li>
+        <li>يحفظ متصفحك سلتك وآخر إيصال على جهازك فقط.</li>
         <li>نستخدم بياناتك فقط لتأكيد طلبك وتوصيله والرد على استفساراتك، ولا نبيعها ولا نشاركها مع أحد إلا بالقدر اللازم لتسليم طلبك.</li>
-        <li>تُحمَّل خطوط الصفحة من Google Fonts، وقد يستلم مزوّد الخطوط عنوان IP لجهازك أثناء التحميل.</li>
-        <li>يمكنك طلب حذف محادثتك أو بياناتك في أي وقت بمراسلتنا عبر واتساب.</li>
+        <li>تُحمَّل خطوط الصفحة من Google Fonts، وقد يستلم مزوّد الخطوط (وكذلك مزوّد قاعدة البيانات) عنوان IP لجهازك.</li>
+        <li>يمكنك طلب حذف طلبك أو تعليقك أو بياناتك في أي وقت بمراسلتنا عبر واتساب.</li>
       </ul>
     </div>
     <div id="terms" class="legal" style="grid-column:1/-1">
       <h3 class="title-2">الشروط والأحكام</h3>
       <ul class="body-3">
-        <li>الأسعار المعروضة تقريبية بالدينار الليبي، ويُؤكَّد السعر النهائي والتوفر عبر واتساب قبل أي دفع.</li>
+        <li>الأسعار المعروضة تقريبية بالدينار الليبي، ويُؤكَّد السعر النهائي والتوفر معك قبل التسليم أو الدفع.</li>
         <li>يُعتبر الطلب مؤكدًا بعد تأكيدنا السعر والتوفر وموافقتك عليهما.</li>
         <li>طرق الدفع: كاش، أو بطاقة، أو حوالة مصرفية.</li>
         <li>التوصيل خلال 24 ساعة من تأكيد الطلب، ورسومه داخل طرابلس 15 د.ل، ونوصل إلى جميع ربوع ليبيا. رسوم ومدة التوصيل خارج طرابلس تُؤكَّد عند الطلب.</li>
@@ -397,6 +465,9 @@ textarea.rvin{padding:var(--s100) var(--s200);min-height:112px;resize:vertical}
     </div>
   </div>
 </footer>
+
+<dialog id="cartdlg" aria-labelledby="cartttl"><div class="cw" id="cartw"></div></dialog>
+<div id="printrcpt" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -481,8 +552,8 @@ function view(x){
  h+='<p class="caption-1 meta">'+x.b+'</p><h1 class="heading-2">'+x.n+'</h1><div class="chips">'+tags(x)+'</div><p class="body-3 lead">'+desc(x)+'</p>';
  if(x.a.length)h+='<div class="ns"><h3 class="heading-5">الأكوردات الرئيسية</h3><div class="acc">'+x.a.map(function(t,i){return '<div class="ar"><span class="caption-1 al"><span class="em2" aria-hidden="true">'+(ACE[t[0]]||'•')+'</span>'+ACC[t[0]]+'</span><span class="ab"><i class="'+(i?'':'top')+'" style="--w:'+t[1]+'%;animation-delay:'+(i*80)+'ms"></i></span></div>'}).join('')+'</div></div>';
  h+='<div class="card price"><h3 class="title-2">السعر التقريبي</h3>';
- [[50,0],[100,1]].forEach(function(z){h+='<div class="prow"><div><p class="title-1">'+z[0]+' مل</p><p class="body-4">'+money(x.p[z[1]])+'</p></div><a class="btn sm button-sm" target="_blank" rel="noopener" href="'+link('أرغب في طلب عطر '+x.n+' من '+x.b+' حجم '+z[0]+' مل')+'">اطلب</a></div>'});
- h+='<p class="caption-1 meta">الأسعار تقريبية بالدينار الليبي، ونؤكد لك السعر النهائي والتوفر عبر واتساب قبل أي دفع.</p></div></div></div>';
+ [[50,0],[100,1]].forEach(function(z){var pr=x.p[z[1]];h+='<div class="prow"><div><p class="title-1">'+z[0]+' مل</p><p class="body-4">'+money(pr)+'</p></div>'+(pr>0?'<div class="pbuy" data-id="'+esc(x.id)+'" data-size="'+z[0]+'">'+kStep(1)+'<button type="button" class="btn sm button-sm" data-a="add">أضف للسلة</button></div>':'<a class="btn sm button-sm" target="_blank" rel="noopener" href="'+link('أرغب في طلب عطر '+x.n+' من '+x.b+' حجم '+z[0]+' مل')+'">اسأل</a>')+'</div>'});
+ h+='<p class="addmsg caption-1" role="status" hidden></p><p class="caption-1 meta">الأسعار تقريبية بالدينار الليبي، ونؤكد لك السعر النهائي والتوفر قبل التسليم أو الدفع.</p></div></div></div>';
  h+=sec('المكونات الافتتاحية',x.t)+sec('القلب',x.m)+sec('القاعدة',x.s)+sec('المكونات',x.f);
  if(x.a.length){var u=usage(x.a);h+='<div class="ns"><h3 class="heading-5">متى تستعمله؟</h3><div class="use">'+u.map(function(v,i){return '<button type="button" class="up u'+v+' t'+i+'"><span class="em" aria-hidden="true">'+UE[i]+'</span><span class="ut"><span class="caption-1">'+UL[i]+'</span><span class="caption-3">'+UT[v]+'</span></span></button>'}).join('')+'</div><p class="caption-1 meta">إرشاد عام محسوب من أكوردات العطر، وقد يختلف حسب بشرتك والطقس.</p></div>'}
  return h+rvHTML({key:String(x.id),u:'p',h:'heading-4',title:'آراء من جرّبوا هذا العطر',intro:'جرّبت '+esc(x.n)+'؟ اكتب رأيك وقيّمه.',ph:'كيف كانت التجربة؟ الثبات، الفوحان، المناسبة…'})+'</div>';
@@ -580,6 +651,155 @@ RM.addEventListener('submit',function(e){
 });
 var SR=document.getElementById('sitereviews');
 if(SR){SR.innerHTML='<div class="wrap">'+rvHTML({key:'__site',u:'s',top:1,nolist:1,h:'heading-2',title:'قيّم تجربتك مع NOIR',intro:'اشتريت منا أو تواصلت معنا؟ شاركنا رأيك في الموقع والخدمة.',ph:'كيف كانت تجربتك مع الموقع والخدمة؟'})+'</div>';rvRender(SR.querySelector('.rvw'));rvFetch('__site').then(function(){rvRender(SR.querySelector('.rvw'))})}
+/* ===== السلة وتأكيد الطلب ===== */
+/* اختياري: إشعار واتساب تلقائي لطلبات الكاش عبر CallMeBot. اتركهما فارغين لتعطيله. */
+var NOTIFY_PHONE='',NOTIFY_KEY='';
+var CK='noir-cart-v1',LK='noir-last-order-v1',MAXQ=20,PAYL={cash:'كاش',transfer:'حوالة مصرفية'};
+function gid(i){return document.getElementById(i)}
+function kfmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function kP(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
+function kPrice(x,sz){var v=x&&x.p?x.p[sz===50?0:1]:0;return v>0?v:0}
+function kLoad(){try{var a=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(a))return [];var o=[];a.forEach(function(l){if(!l)return;var x=kP(l.id),q=Math.floor(+l.qty);if(x&&(l.size===50||l.size===100)&&q>=1&&kPrice(x,l.size))o.push({id:l.id,size:l.size,qty:Math.min(MAXQ,q)})});return o}catch(e){return []}}
+var CART=kLoad(),FD={},PEND=null,RCO=null,RFRESH=false;
+var cbtn=gid('cartbtn'),cbadge=gid('cartbadge'),cdlg=gid('cartdlg'),cw=gid('cartw');
+function kSave(){try{localStorage.setItem(CK,JSON.stringify(CART))}catch(e){}}
+function kTotal(){return CART.reduce(function(s,l){return s+kPrice(kP(l.id),l.size)*l.qty},0)}
+function kLine(id,sz){for(var i=0;i<CART.length;i++)if(CART[i].id===id&&CART[i].size===sz)return CART[i];return null}
+function kAdd(id,sz,q){var l=kLine(id,sz);if(l)l.qty=Math.min(MAXQ,l.qty+q);else CART.push({id:id,size:sz,qty:Math.min(MAXQ,q)});kSave();kBadge(true)}
+function kSet(id,sz,q){var l=kLine(id,sz);if(!l)return;if(q<1)CART.splice(CART.indexOf(l),1);else l.qty=Math.min(MAXQ,q);kSave();kBadge(false)}
+function kBadge(bump){var n=CART.length;cbadge.hidden=!n;cbadge.textContent=n;cbtn.setAttribute('aria-label',n?'السلة، '+n+(n===1?' صنف':' أصناف'):'السلة، فارغة');if(bump&&!rm){cbtn.classList.remove('bump');void cbtn.offsetWidth;cbtn.classList.add('bump')}}
+function kStep(q){return '<div class="qt" role="group" aria-label="الكمية"><button type="button" data-a="dec" aria-label="إنقاص الكمية"'+(q<=1?' aria-disabled="true"':'')+'>−</button><span class="qv">'+q+'</span><button type="button" data-a="inc" aria-label="زيادة الكمية"'+(q>=MAXQ?' aria-disabled="true"':'')+'>+</button></div>'}
+function kSync(box,q){box.querySelector('.qv').textContent=q;box.querySelector('[data-a=dec]').setAttribute('aria-disabled',String(q<=1));box.querySelector('[data-a=inc]').setAttribute('aria-disabled',String(q>=MAXQ))}
+function kHead(t){return '<div class="mh"><h2 class="heading-4" id="cartttl" tabindex="-1">'+t+'</h2><button type="button" class="cx" data-a="close" aria-label="إغلاق">×</button></div>'}
+function kLast(){try{var o=JSON.parse(localStorage.getItem(LK));return o&&o.id&&Array.isArray(o.items)&&o.items.length&&PAYL[o.pay]?o:null}catch(e){return null}}
+function kDate(t){var d=new Date(t),p=function(n){return n<10?'0'+n:n};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+
+/* --- views --- */
+function vCart(){
+ if(!CART.length){var last=kLast();return kHead('سلة المشتريات')+'<p class="body-3 ce">سلتك فارغة. اختر عطرًا من المجموعة وأضفه هنا.</p><div class="cacts"><button type="button" class="btn button-md" data-a="browse">تصفح المجموعة</button>'+(last?'<button type="button" class="btn ghost button-md" data-a="last">عرض آخر إيصال</button>':'')+'</div>'}
+ var rows=CART.map(function(l){var x=kP(l.id),u=kPrice(x,l.size);return '<li class="cl" data-id="'+esc(l.id)+'" data-size="'+l.size+'"><img alt="" src="'+IMG[l.id]+'"><div><p class="title-2">'+esc(x.n)+'</p><p class="caption-1 meta">'+esc(x.b)+' · '+l.size+' مل</p><p class="caption-1">'+kfmt(u)+' د.ل للقطعة</p></div><div class="cq">'+kStep(l.qty)+'<p class="title-2 lt">'+kfmt(u*l.qty)+' د.ل</p><button type="button" class="lk" data-a="rm" aria-label="حذف '+esc(x.n)+' '+l.size+' مل من السلة">حذف</button></div></li>'}).join('');
+ return kHead('سلة المشتريات')+'<ul class="cls">'+rows+'</ul><div class="ctot"><span class="title-1">المجموع التقريبي</span><span class="title-1" id="csub">'+kfmt(kTotal())+' د.ل</span></div><p class="caption-1 meta">الأسعار تقريبية. رسوم التوصيل غير مشمولة وتُؤكَّد معك (15 د.ل داخل طرابلس).</p><div class="cacts"><button type="button" class="btn button-md" data-a="checkout">إتمام الطلب</button><button type="button" class="btn ghost button-md" data-a="close">متابعة التسوق</button></div>'
+}
+function kFld(id,lab,ctl){return '<div class="fg"><label class="caption-1" for="'+id+'">'+lab+' <span class="req" aria-hidden="true">*</span></label>'+ctl+'<p class="caption-1 fe" id="'+id+'-e" role="alert"></p></div>'}
+function vForm(){
+ var d=FD,del=d.method==='delivery';
+ return kHead('تأكيد الطلب')+'<button type="button" class="btn ghost sm button-sm" data-a="tocart">← رجوع للسلة</button><p class="body-3 meta cs">'+CART.length+(CART.length===1?' صنف':' أصناف')+' · المجموع التقريبي '+kfmt(kTotal())+' د.ل</p><p class="caption-1 meta">كل الخانات مطلوبة.</p><form id="ckform" novalidate>'
+ +kFld('ckn','الاسم الكامل','<input id="ckn" class="rvin" name="name" type="text" maxlength="60" autocomplete="name" value="'+esc(d.name||'')+'" placeholder="مثال: أحمد محمد علي" aria-describedby="ckn-e">')
+ +kFld('ckt','رقم الهاتف','<input id="ckt" class="rvin" name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" value="'+esc(d.phone||'')+'" placeholder="09XXXXXXXX" aria-describedby="ckt-e">')
+ +'<fieldset class="fg" id="ckm"><legend class="caption-1">طريقة الاستلام <span class="req" aria-hidden="true">*</span></legend><div class="rd"><label class="rdo"><input type="radio" name="method" value="pickup"'+(d.method==='pickup'?' checked':'')+'><span>استلام من المحل</span></label><label class="rdo"><input type="radio" name="method" value="delivery"'+(del?' checked':'')+'><span>توصيل</span></label></div><p class="caption-1 fe" id="ckm-e" role="alert"></p></fieldset>'
+ +'<div id="ckag"'+(del?'':' hidden')+'>'+kFld('ckar','المنطقة','<input id="ckar" class="rvin" name="area" type="text" maxlength="60" autocomplete="address-level2" value="'+esc(d.area||'')+'" placeholder="مثال: عين زارة" aria-describedby="ckar-e">')+'</div>'
+ +kFld('ckp','طريقة الدفع','<select id="ckp" class="rvin" name="pay" aria-describedby="ckp-e ckph"><option value="">اختر طريقة الدفع</option><option value="cash"'+(d.pay==='cash'?' selected':'')+'>كاش</option><option value="transfer"'+(d.pay==='transfer'?' selected':'')+'>حوالة مصرفية</option></select><p class="caption-1 meta" id="ckph"></p>')
+ +'<button type="submit" class="btn button-md cks" id="cksub">تأكيد الطلب</button><p class="caption-1 fe" id="ckerr" role="alert"></p></form>'
+}
+function kRc(o){
+ var rows=o.items.map(function(i){return '<tr><td>'+esc(i.n)+'<br><span class="rcs">'+esc(i.b)+'</span></td><td class="n">'+i.size+' مل</td><td class="n">'+i.qty+'</td><td class="n">'+kfmt(i.price)+'</td><td class="n">'+kfmt(i.price*i.qty)+'</td></tr>'}).join('');
+ return '<div class="rc"><div class="rch"><div><p class="rcb">NOIR Perfumes</p><p class="rcs">النوفليين، طرابلس</p></div><div><p class="rcs">إيصال طلب إلكتروني</p><p class="rci"><bdi dir="ltr">'+esc(o.id)+'</bdi></p><p class="rcs"><bdi dir="ltr">'+kDate(o.t)+'</bdi></p></div></div>'
+ +'<dl class="rcd"><dt>الاسم</dt><dd>'+esc(o.name)+'</dd><dt>الهاتف</dt><dd><bdi dir="ltr">'+esc(o.phone)+'</bdi></dd><dt>الاستلام</dt><dd>'+(o.method==='delivery'?'توصيل':'استلام من المحل')+'</dd>'+(o.method==='delivery'?'<dt>المنطقة</dt><dd>'+esc(o.area)+'</dd>':'')+'<dt>الدفع</dt><dd>'+PAYL[o.pay]+'</dd></dl>'
+ +'<div class="rcw"><table class="rct"><thead><tr><th>الصنف</th><th class="n">الحجم</th><th class="n">الكمية</th><th class="n">السعر (د.ل)</th><th class="n">الإجمالي (د.ل)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+ +'<p class="rctot"><span>المجموع التقريبي</span><span>'+kfmt(o.total)+' د.ل</span></p>'
+ +'<p class="rcnote">الأسعار تقريبية، ويُؤكَّد السعر النهائي والتوفر معك قبل التسليم. رسوم التوصيل غير مشمولة وتُؤكَّد معك (15 د.ل داخل طرابلس).'+(o.pay==='transfer'?' سنزوّدك ببيانات الحساب لإتمام الحوالة عبر واتساب.':'')+'</p></div>'
+}
+function kWaText(o){
+ var L=['*طلب جديد من الموقع - NOIR Perfumes*','رقم الطلب: '+o.id,'التاريخ: '+kDate(o.t),'','*بيانات الزبون*','الاسم: '+o.name,'الهاتف: '+o.phone,'الاستلام: '+(o.method==='delivery'?'توصيل - المنطقة: '+o.area:'استلام من المحل'),'الدفع: '+PAYL[o.pay],'','*الأصناف*'];
+ o.items.forEach(function(i,n){L.push((n+1)+') '+i.n+' ('+i.b+') - '+i.size+' مل × '+i.qty+' = '+kfmt(i.price*i.qty)+' د.ل')});
+ L.push('','المجموع التقريبي: '+kfmt(o.total)+' د.ل (بدون رسوم التوصيل)');
+ return L.join('\n')
+}
+function kWaUrl(o){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(kWaText(o))}
+function vReceipt(o){
+ var b=RFRESH?(o.pay==='transfer'?'فتحنا لك واتساب لإرسال طلبك. إن لم يُفتح اضغط «فتح واتساب» أدناه. احتفظ بهذا الإيصال.':'وصلنا طلبك وسنتواصل معك لتأكيده. احتفظ بهذا الإيصال.'):'هذا آخر إيصال محفوظ على جهازك.';
+ return kHead(RFRESH?'تم تأكيد طلبك':'آخر إيصال')+'<p class="cok body-3" role="status">'+b+'</p>'+kRc(o)+'<div class="cacts"><button type="button" class="btn button-md" data-a="print">حفظ الإيصال PDF</button>'+(o.pay==='transfer'?'<a class="btn ghost button-md" target="_blank" rel="noopener" href="'+kWaUrl(o)+'">فتح واتساب</a>':'')+'<button type="button" class="btn ghost button-md" data-a="close">إغلاق</button></div>'
+}
+function kHint(){var p=gid('ckp'),h=gid('ckph');if(!p||!h)return;var m=document.querySelector('#ckform input[name=method]:checked');m=m?m.value:'';h.textContent=p.value==='cash'?(m==='delivery'?'تدفع نقدًا عند استلام الطلب.':m==='pickup'?'تدفع نقدًا عند الاستلام من المحل.':'تدفع نقدًا عند الاستلام.'):p.value==='transfer'?'بعد التأكيد يُفتح واتساب لإرسال طلبك، ونزوّدك ببيانات الحساب.':''}
+
+/* --- open / close / render --- */
+function kView(n,o){
+ cw.innerHTML=n==='form'?vForm():n==='receipt'?vReceipt(o):vCart();
+ if(n==='form')kHint();
+ cdlg.scrollTop=0;var t=gid('cartttl');if(t)t.focus()
+}
+function kOpen(n,o){if(!cdlg.open){if(cdlg.showModal)cdlg.showModal();else cdlg.setAttribute('open','');document.body.classList.add('lock')}kView(n,o)}
+function kClose(){if(cdlg.close&&cdlg.open)cdlg.close();else cdlg.removeAttribute('open');document.body.classList.remove('lock')}
+cdlg.addEventListener('close',function(){document.body.classList.remove('lock')});
+cdlg.addEventListener('click',function(e){if(e.target===cdlg)kClose()});
+cbtn.addEventListener('click',function(){kOpen('cart')});
+
+/* --- form logic --- */
+function normPhone(v){v=String(v).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\s\-().]/g,'');var m=v.match(/^(?:\+|00)?218(9\d{8})$/)||v.match(/^0(9\d{8})$/);return m?'0'+m[1]:''}
+function kVals(){var f=gid('ckform'),m=f.querySelector('input[name=method]:checked');return {name:gid('ckn').value,phone:gid('ckt').value,method:m?m.value:'',area:gid('ckar').value,pay:gid('ckp').value}}
+function kSaveFD(){if(gid('ckform'))FD=kVals()}
+function kErr(id,msg){var i=gid(id),e=gid(id+'-e');if(e)e.textContent=msg||'';if(i&&i.tagName!=='FIELDSET'){if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}}
+function kValidate(){
+ var f=gid('ckform'),bad=null,v=kVals();
+ function fail(id,msg,sel){kErr(id,msg);if(!bad)bad=sel?f.querySelector(sel):gid(id)}
+ ['ckn','ckt','ckm','ckar','ckp'].forEach(function(i){kErr(i,'')});
+ var nm=v.name.replace(/\s+/g,' ').trim();
+ if(nm.split(' ').length<2||nm.length<5||/\d/.test(nm))fail('ckn','اكتب اسمك الكامل (الاسم واللقب).');
+ var ph=normPhone(v.phone);if(!ph)fail('ckt','اكتب رقم هاتف ليبي صحيحًا، مثال: 0912345678.');
+ if(!v.method)fail('ckm','اختر استلام من المحل أو توصيل.','input[name=method]');
+ var ar=v.area.replace(/\s+/g,' ').trim();if(v.method==='delivery'&&ar.length<2)fail('ckar','اكتب المنطقة التي سنوصل إليها.');
+ if(!v.pay)fail('ckp','اختر طريقة الدفع.');
+ return bad?{bad:bad}:{ok:{name:nm,phone:ph,method:v.method,area:v.method==='delivery'?ar:'',pay:v.pay}}
+}
+function kOrderId(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',d=new Date(),r=new Uint8Array(4),p=function(n){return n<10?'0'+n:''+n};try{crypto.getRandomValues(r)}catch(e){for(var i=0;i<4;i++)r[i]=Math.floor(Math.random()*256)}for(var j=0;j<4;j++)s+=a.charAt(r[j]%a.length);return 'NP-'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+'-'+s}
+function kBuild(v){var items=CART.map(function(l){var x=kP(l.id);return {id:x.id,n:x.n,b:x.b,size:l.size,qty:l.qty,price:kPrice(x,l.size)}});return {id:kOrderId(),t:Date.now(),name:v.name,phone:v.phone,method:v.method,area:v.area,pay:v.pay,items:items,total:items.reduce(function(s,i){return s+i.price*i.qty},0)}}
+function oPost(o){
+ if(!SBON)return Promise.reject(new Error('nodb'));
+ return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:Object.assign(sbH(),{Prefer:'return=minimal'}),body:JSON.stringify({id:o.id,name:o.name,phone:o.phone,method:o.method,area:o.area||null,payment:o.pay,items:o.items,total:o.total})})
+ .then(function(r){if(!r.ok&&r.status!==409)throw new Error('http'+r.status);return true});
+}
+function oNotify(o){if(!NOTIFY_PHONE||!NOTIFY_KEY)return;try{fetch('https://api.callmebot.com/whatsapp.php?phone='+encodeURIComponent(NOTIFY_PHONE)+'&apikey='+encodeURIComponent(NOTIFY_KEY)+'&text='+encodeURIComponent(kWaText(o)),{mode:'no-cors'}).catch(function(){})}catch(e){}}
+function kDone(o){PEND=null;CART=[];kSave();kBadge(false);try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}RCO=o;RFRESH=true;kView('receipt',o)}
+function kPrint(o){
+ if(!o)return;var pr=gid('printrcpt'),t0=document.title;pr.innerHTML=kRc(o);document.title='NOIR-Receipt-'+o.id;
+ var back=function(){document.title=t0;pr.innerHTML=''};
+ window.addEventListener('afterprint',back,{once:true});if(!('onafterprint' in window))setTimeout(back,4000);
+ window.print()
+}
+
+/* --- events inside the cart dialog --- */
+cw.addEventListener('click',function(e){
+ var b=e.target.closest('[data-a]');if(!b||!cw.contains(b))return;var a=b.dataset.a;
+ if(a==='close'){kClose();return}
+ if(a==='browse'){kClose();if(location.hash==='#collection'){var c=gid('collection');if(c)c.scrollIntoView()}else location.hash='#collection';return}
+ if(a==='checkout'){kView('form');return}
+ if(a==='tocart'){kSaveFD();kView('cart');return}
+ if(a==='last'){var o=kLast();if(o){RFRESH=false;RCO=o;kView('receipt',o)}return}
+ if(a==='print'){kPrint(RCO);return}
+ var li=b.closest('.cl');if(!li)return;var id=li.dataset.id,sz=+li.dataset.size,l=kLine(id,sz);if(!l)return;
+ if(a==='rm'){kSet(id,sz,0);kView('cart');return}
+ if(a==='inc'||a==='dec'){if(b.getAttribute('aria-disabled')==='true')return;kSet(id,sz,l.qty+(a==='inc'?1:-1));kSync(li.querySelector('.qt'),l.qty);li.querySelector('.lt').textContent=kfmt(kPrice(kP(id),sz)*l.qty)+' د.ل';gid('csub').textContent=kfmt(kTotal())+' د.ل'}
+});
+cw.addEventListener('input',function(e){var t=e.target;if(!t.closest('#ckform'))return;kSaveFD();if(t.id)kErr(t.id,'');gid('ckerr').textContent=''});
+cw.addEventListener('change',function(e){var t=e.target;if(!t.closest('#ckform'))return;kSaveFD();if(t.name==='method'){gid('ckag').hidden=t.value!=='delivery';kErr('ckm','');if(t.value!=='delivery')kErr('ckar','')}if(t.name==='pay')kErr('ckp','');kHint()});
+cw.addEventListener('submit',function(e){
+ var f=e.target.closest('#ckform');if(!f)return;e.preventDefault();
+ var er=gid('ckerr'),btn=gid('cksub');er.textContent='';kSaveFD();
+ var r=kValidate();if(r.bad){r.bad.focus();return}
+ if(!CART.length){kView('cart');return}
+ var v=r.ok,sig=JSON.stringify([v,CART]);
+ if(!PEND||PEND.sig!==sig)PEND={sig:sig,o:kBuild(v)};
+ var o=PEND.o;
+ if(o.pay==='transfer'){window.open(kWaUrl(o),'_blank','noopener');kDone(o);oPost(o).catch(function(){});return}
+ btn.disabled=true;btn.textContent='جارٍ إرسال الطلب…';
+ oPost(o).then(function(){oNotify(o);kDone(o)}).catch(function(){btn.disabled=false;btn.textContent='تأكيد الطلب';er.innerHTML='تعذّر إرسال طلبك الآن، جرّب مرة ثانية، أو أرسله عبر واتساب: <a class="lk" target="_blank" rel="noopener" href="'+kWaUrl(o)+'">إرسال عبر واتساب</a>'});
+});
+
+/* --- product page: add to cart --- */
+pv.addEventListener('click',function(e){
+ if(e.target.closest('[data-a=opencart]')){kOpen('cart');return}
+ var b=e.target.closest('.pbuy [data-a]');if(!b)return;
+ var box=b.closest('.pbuy'),q=+box.querySelector('.qv').textContent||1,a=b.dataset.a;
+ if(a==='inc'||a==='dec'){if(b.getAttribute('aria-disabled')==='true')return;kSync(box,Math.max(1,Math.min(MAXQ,q+(a==='inc'?1:-1))));return}
+ if(a==='add'){
+  var x=kP(box.dataset.id),sz=+box.dataset.size;if(!x||!kPrice(x,sz))return;
+  kAdd(x.id,sz,q);kSync(box,1);
+  var m=pv.querySelector('.addmsg');if(m){m.hidden=false;m.innerHTML='أُضيف إلى السلة: '+esc(x.n)+' · '+sz+' مل × '+q+'. <button type="button" class="lk" data-a="opencart">عرض السلة</button>'}
+  b.textContent='تمت الإضافة ✓';b.classList.add('added');setTimeout(function(){b.textContent='أضف للسلة';b.classList.remove('added')},1600)
+ }
+});
+kBadge(false);
+
 window.addEventListener('hashchange',route);route();
 })();
 </script>
